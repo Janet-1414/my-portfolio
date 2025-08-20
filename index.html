@@ -1,0 +1,589 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>N. Janet personal portifolio</title>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <!-- Navigation -->
+    <header class="navbar">
+      <div class="container">
+        <div class="logo">N. Janet</div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="#home">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-text">
+          <p class="small-heading">Hello!</p>
+          <h1 class="main-heading">
+            I'm <span class="highlight">Janet Naturinda</span><br />
+            <span id="type-on-scroll" class="typed-text"></span>
+          </h1>
+          <p class="sub-heading">Fullstack Web Developer</p>
+          <div class="hero-buttons">
+            <a href="#contact" class="btn teal">Hire Me</a>
+            <a href="#projects" class="btn outline">My Works</a>
+          </div>
+        </div>
+        <div class="hero-img">
+          <img src="./images/IMG-20250708-WA0008.jpg" alt="Profile photo" />
+        </div>
+      </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about-section fade-in">
+      <div class="container about-grid">
+        <div class="about-img">
+          <img src="./images/laptop.jpeg" alt="Your photo" />
+        </div>
+        <div class="about-content">
+          <h2 class="section-heading">About Me</h2>
+          <p class="about-description">
+            I am a creative and multi-skilled professional in web development,
+            software engineering, product design, project management, and
+            executive assistance. I build smart websites and software, design
+            products that stand out, and manage projects with focus and care.
+            With strong attention to detail and a love for new ideas, I turn
+            visions into simple, effective, and impactful results.
+          </p>
+          <br /><br />
+          <div class="info-grid">
+            <p><strong>Name:</strong> Janet Naturinda</p>
+            <p><strong>Date of birth:</strong> Feb 12, 2002</p>
+            <p><strong>Address:</strong> Kampala, Uganda</p>
+
+            <p>
+              <strong>Email:</strong>
+              <span
+                id="email"
+                onclick="copyEmail()"
+                style="cursor: pointer; text-decoration: underline"
+              >
+                janetnaturinda5@gmailcom
+              </span>
+            </p>
+            <p><strong>Phone:</strong> +256 750500365</p>
+          </div>
+
+          <!-- Highlight Tags -->
+          <div class="about-highlights">
+            <span> Self-taught Developer</span>
+            <span> Fullstack Enthusiast</span>
+            <span>Project manager</span>
+            <span>Product Designer</span>
+            <span>Executive Assistant</span>
+          </div>
+
+          <a
+            href="assets/your-cv.pdf"
+            class="btn teal"
+            download
+            onclick="showDownloadMessage()"
+            >Download CV</a
+          >
+        </div>
+      </div>
+    </section>
+
+    <!-- Inline JavaScript -->
+    <script>
+      // Scroll-triggered typing effect
+      const target = document.getElementById("type-on-scroll");
+      const words = [
+        "Web Developer",
+        "Software Engineer",
+        "Project Manager",
+        "Executive Assistant",
+        "Product Designer",
+      ];
+      let wordIndex = 0;
+      let charIndex = 0;
+      let isTyping = false;
+
+      function typeWord() {
+        if (charIndex < words[wordIndex].length) {
+          target.textContent += words[wordIndex].charAt(charIndex);
+          charIndex++;
+          setTimeout(typeWord, 100);
+        } else {
+          setTimeout(() => {
+            target.textContent = "";
+            charIndex = 0;
+            wordIndex = (wordIndex + 1) % words.length;
+            typeWord();
+          }, 1500);
+        }
+      }
+
+      function handleScrollTyping() {
+        const rect = target.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100 && !isTyping) {
+          isTyping = true;
+          typeWord();
+        }
+      }
+
+      function fadeInOnScroll() {
+        const section = document.querySelector(".about-section");
+        const rect = section.getBoundingClientRect();
+        if (rect.top < window.innerHeight - 100) {
+          section.classList.add("visible");
+        }
+      }
+
+      function copyEmail() {
+        const email = "janetnaturinda5@gmail.com";
+        navigator.clipboard.writeText(email).then(() => {
+          alert("Email copied to clipboard!");
+        });
+      }
+
+      function showDownloadMessage() {
+        alert("Your CV download will begin shortly.");
+      }
+
+      window.addEventListener("scroll", () => {
+        handleScrollTyping();
+        fadeInOnScroll();
+      });
+    </script>
+    <!-- ================== Skills Section ================== -->
+    <!-- Add Simple Icons CDN for SVG logos -->
+    <script src="https://cdn.jsdelivr.net/npm/simple-icons@9.25.0/bundle/simple-icons.min.js"></script>
+    <section id="skills">
+      <h2>My Skills</h2>
+
+      <div class="skills-container">
+        <!-- Technical Skills Column -->
+        <div class="technical-skills">
+          <!-- Languages -->
+          <div class="skill-category">
+            <h4>Languages</h4>
+            <div class="skill">
+              <i class="fab fa-html5"></i>
+              <span>HTML</span>
+              <div
+                class="progress"
+                data-percent="90"
+                data-level="Excellent"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-css3-alt"></i>
+              <span>CSS</span>
+              <div
+                class="progress"
+                data-percent="90"
+                data-level="Excellent"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-js-square"></i>
+              <span>JavaScript</span>
+              <div
+                class="progress"
+                data-percent="60"
+                data-level="Intermediate"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-python"></i>
+              <span>Python</span>
+              <div
+                class="progress"
+                data-percent="45"
+                data-level="Intermediate"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Frameworks & Libraries -->
+          <div class="skill-category">
+            <h4>Frameworks & Libraries</h4>
+            <div class="skill">
+              <i class="fab fa-react"></i>
+              <span>React</span>
+              <div class="progress" data-percent="40" data-level="Basic"></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-wordpress-simple"></i>
+              <span>WordPress</span>
+              <div class="progress" data-percent="30" data-level="Basic"></div>
+            </div>
+            <div class="skill">
+              <i class="fas fa-wind"></i>
+              <span>Tailwind CSS</span>
+              <div
+                class="progress"
+                data-percent="85"
+                data-level="Excellent"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-bootstrap"></i>
+              <span>Bootstrap</span>
+              <div
+                class="progress"
+                data-percent="90"
+                data-level="Excellent"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fas fa-layer-group"></i>
+              <span>Daisy UI</span>
+              <div
+                class="progress"
+                data-percent="70"
+                data-level="Intermediate"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Tools -->
+          <div class="skill-category">
+            <h4>Tools</h4>
+            <div class="skill">
+              <i class="fab fa-wordpress-simple"></i>
+              <span>Agile</span>
+              <div
+                class="progress"
+                data-percent="70"
+                data-level="Intermediate"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-figma"></i>
+              <span>Figma</span>
+              <div
+                class="progress"
+                data-percent="80"
+                data-level="Excellent"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-git-alt"></i>
+              <span>Git</span>
+              <div
+                class="progress"
+                data-percent="80"
+                data-level="Excellent"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-github"></i>
+              <span>GitHub</span>
+              <div
+                class="progress"
+                data-percent="80"
+                data-level="Excellent"
+              ></div>
+            </div>
+            <div class="skill">
+              <!-- SVG Asana Logo -->
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ8W-U6Rgo-hTzl4kOebPF0RK-tSP4JMErWnQ&s"
+                class="svg-icon"
+                alt="Asana"
+              />
+              <span>Asana</span>
+              <div
+                class="progress"
+                data-percent="70"
+                data-level="Intermediate"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fab fa-trello"></i>
+              <span>Trello</span>
+              <div
+                class="progress"
+                data-percent="70"
+                data-level="Intermediate"
+              ></div>
+            </div>
+            <div class="skill">
+              <!-- SVG Illustrator -->
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS3rVaW7fbPXyjn4uM2_GaIhK7Iu-OD4ttR1w&s"
+                class="svg-icon"
+                alt="Illustrator"
+              />
+              <span>Adobe Illustrator</span>
+              <div
+                class="progress"
+                data-percent="60"
+                data-level="Intermediate"
+              ></div>
+            </div>
+            <div class="skill">
+              <!-- SVG Photoshop -->
+              <img
+                src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRkzmzg0BUrnIxC5Y0RXGZjCKFkK95kBuJhLhBgfmnAihHOKaM0KgCu487guFDembzNWnk&usqp=CAU"
+                class="svg-icon"
+                alt="Photoshop"
+              />
+              <span>Adobe Photoshop</span>
+              <div
+                class="progress"
+                data-percent="60"
+                data-level="Intermediate"
+              ></div>
+            </div>
+            <div class="skill">
+              <i class="fas fa-paint-brush"></i>
+              <span>Canva</span>
+              <div
+                class="progress"
+                data-percent="70"
+                data-level="Intermediate"
+              ></div>
+            </div>
+          </div>
+
+          <!-- Soft Skills appear under all technical skills -->
+          <div class="soft-skills">
+            <h3>Soft Skills</h3>
+            <div class="soft-skill-badges">
+              <span>Communication</span>
+              <span>Teamwork</span>
+              <span>Project Management</span>
+              <span>Problem Solving</span>
+              <span>Time Management</span>
+              <span>Critical Thinking</span>
+              <span>Creativity</span>
+              <span>Collaboration</span>
+              <span>Leadership</span>
+              <span>Adaptability</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script>
+      const progressBars = document.querySelectorAll(".progress");
+
+      function fillBars() {
+        progressBars.forEach((bar) => {
+          if (!bar.classList.contains("filled")) {
+            const percent = bar.dataset.percent;
+            const level = bar.dataset.level;
+            const barFill = document.createElement("div");
+            barFill.classList.add("fill");
+            barFill.style.width = percent + "%";
+            barFill.innerHTML = percent + "% " + level;
+            bar.appendChild(barFill);
+            bar.classList.add("filled");
+          }
+        });
+      }
+
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              fillBars();
+              observer.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.5 }
+      );
+
+      progressBars.forEach((bar) => observer.observe(bar));
+    </script>
+
+    <section id="projects">
+      <h2>My Projects</h2>
+
+      <div class="projects-container">
+        <!-- Project 1: Pearl and Pine Restaurant -->
+        <div class="project-card">
+          <img
+            src="images/pearl and pine.jpg"
+            alt="Pearl and Pine Restaurant"
+          />
+          <div class="project-info">
+            <h3>Pearl and Pine Restaurant</h3>
+            <p>
+              A modern restaurant website showcasing menus, services, and
+              reservations.
+            </p>
+            <a
+              href="https://pearl-and-pine-restaurant.netlify.app/"
+              target="_blank"
+              class="btn"
+              >Check It Out</a
+            >
+          </div>
+        </div>
+
+        <!-- Project 2: Mayondo Wood and Furniture -->
+        <div class="project-card">
+          <img src="images/mayondo.jpeg" alt="Mayondo Wood and Furniture" />
+          <div class="project-info">
+            <h3>Mayondo Wood and Furniture</h3>
+            <p>
+              An e-commerce style website displaying custom furniture and
+              woodworking projects.
+            </p>
+            <a
+              href="https://mayongo-wood-furniture.netlify.app"
+              target="_blank"
+              class="btn"
+              >Check It Out</a
+            >
+          </div>
+        </div>
+
+        <!-- Project 3: Glamora -->
+        <div class="project-card">
+          <img src="images/glamora.jpeg" alt="Glamora" />
+          <div class="project-info">
+            <h3>Glamora</h3>
+            <p>
+              A beauty and lifestyle website featuring products, services, and
+              client testimonials.
+            </p>
+            <a
+              href="https://glamora-final.netlify.app/gallery"
+              target="_blank"
+              class="btn"
+              >Check It Out</a
+            >
+          </div>
+        </div>
+
+        <!-- Project 4: Calculator -->
+        <div class="project-card">
+          <img src="images/calculator.webp" alt="Calculator Project" />
+          <div class="project-info">
+            <h3>Calculator</h3>
+            <p>
+              A simple JavaScript calculator app that performs basic arithmetic
+              operations.
+            </p>
+            <a
+              href="https://calc-ula-tor.netlify.app"
+              target="_blank"
+              class="btn"
+              >Check It Out</a
+            >
+          </div>
+        </div>
+      </div>
+
+      <!-- Inline JS for fade-in animation -->
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const projectCards = document.querySelectorAll(".project-card");
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.3 }
+          );
+
+          projectCards.forEach((card) => observer.observe(card));
+        });
+      </script>
+    </section>
+
+    <section id="contact">
+      <h2>Get in Touch</h2>
+
+      <div class="contact-container">
+        <!-- Contact Info -->
+        <div class="contact-info">
+          <p>
+            <a href="tel:+256750500365"
+              ><i class="fas fa-phone-alt"></i> +256 750 500 365</a
+            >
+          </p>
+          <p>
+            <a href="mailto:janetnaturinda5@gmail.com"
+              ><i class="fas fa-envelope"></i>janetnaturinda5@gmail.com
+            </a>
+          </p>
+          <p><i class="fas fa-map-marker-alt"></i> Kampala, Uganda</p>
+
+          <!-- Social Icons -->
+          <div class="social-icons">
+            <a
+              href="www.linkedin.com/in/janet-naturinda-82b9a1306"
+              target="_blank"
+              class="social linkedin"
+              ><i class="fab fa-linkedin-in"></i
+            ></a>
+            <a
+              href="https://x.com/janet47743?s=21"
+              target="_blank"
+              class="social twitter"
+              ><i class="fab fa-twitter"></i
+            ></a>
+            <a
+              href="https://www.instagram.com/naturinda_11?igsh=c3RxYTVoMWg4aDd1&utm_source=qr"
+              target="_blank"
+              class="social instagram"
+              ><i class="fab fa-instagram"></i
+            ></a>
+            <a
+              href="https://github.com/Janet-1414"
+              target="_blank"
+              class="social github"
+              ><i class="fab fa-github"></i
+            ></a>
+          </div>
+        </div>
+
+        <!-- Contact Form -->
+        <form class="contact-form">
+          <input type="text" placeholder="Your Name" required />
+          <input type="email" placeholder="Your Email" required />
+          <textarea placeholder="Your Message" rows="5" required></textarea>
+          <button type="submit">Send Message</button>
+        </form>
+      </div>
+
+      <!-- Inline JS for flying social icons -->
+      <script>
+        document.addEventListener("DOMContentLoaded", () => {
+          const icons = document.querySelectorAll(".social");
+          icons.forEach((icon, index) => {
+            icon.style.transform = "translateY(-50px)";
+            icon.style.opacity = "0";
+            setTimeout(() => {
+              icon.style.transition = "all 0.6s ease-out";
+              icon.style.transform = "translateY(0)";
+              icon.style.opacity = "1";
+            }, 300 * index); // stagger effect
+          });
+        });
+      </script>
+    </section>
+  </body>
+</html>
